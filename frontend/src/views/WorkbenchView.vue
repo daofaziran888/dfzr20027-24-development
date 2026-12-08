@@ -6,6 +6,9 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <RouterLink v-for="link in meta.links ?? []" :key="link.path" class="btn ghost" :to="link.path">
+          {{ link.label }}
+        </RouterLink>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -120,7 +123,8 @@ const stats = computed(() => [
   { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },
   {
     label: meta.metrics[2],
-    value: rows.value.filter((row) => row.status === (meta.statuses.includes('已确认') ? '已确认' : meta.statuses[meta.statuses.length - 1])).length,
+    // 第三顺位为确认态（多数模块是「已确认」，封袋交接是「已签收」）
+    value: rows.value.filter((row) => row.status === (meta.statuses.includes('已确认') ? '已确认' : meta.statuses[2])).length,
   },
 ])
 const statusSummary = computed(() =>

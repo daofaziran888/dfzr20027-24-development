@@ -19,6 +19,8 @@ export type ModuleMeta = {
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
   metrics: string[]
+  /** 页面级关联入口（如医疗装备页跳到封袋交接台），不含业务判断。 */
+  links?: { label: string; path: string }[]
 }
 
 export type PageResult = {

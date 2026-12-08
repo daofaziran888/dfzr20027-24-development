@@ -145,6 +145,7 @@ export const MODULES: ModuleMeta[] = [
     hold: null,
     actionTargets: {"提交确认": "待确认", "提交归还记录": "已确认", "撤回记录": "已撤回"},
     metrics: ["归还登记总数", "待确认归还记录", "已确认归还记录"],
+    links: [{"label": "封袋交接台", "path": "/supply"}],
   },
   {
     key: "warn",
@@ -205,6 +206,19 @@ export const MODULES: ModuleMeta[] = [
     hold: null,
     actionTargets: {"提交确认": "待确认", "提交医疗装备": "已确认", "撤回记录": "已撤回"},
     metrics: ["医疗装备总数", "待确认医疗装备", "已确认医疗装备"],
+    links: [{"label": "封袋交接台", "path": "/supply"}],
+  },
+  {
+    key: "supply",
+    name: "封袋交接",
+    entity: "交接单",
+    desc: "封袋补给包离线交接：打包交接文件、导入签认、退回入仓。",
+    fields: ["交接单号", "补给包编号", "封袋总数", "发放仓库", "接收安置点", "经办人", "备注"],
+    statuses: ["草稿", "待签收", "已签收", "已撤回"],
+    actions: ["提交签收", "提交交接单", "撤回记录"],
+    hold: null,
+    actionTargets: {"提交签收": "待签收", "提交交接单": "已签收", "撤回记录": "已撤回"},
+    metrics: ["交接单总数", "待签收交接单", "已签收交接单"],
   },
   {
     key: "duty",

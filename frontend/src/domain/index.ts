@@ -1,3 +1,4 @@
+import type { EntryRow } from '@/data/types'
 import * as warehouse from './warehouse'
 import * as sandbag from './sandbag'
 import * as pump from './pump'
@@ -18,8 +19,16 @@ import * as medicine from './medicine'
 import * as duty from './duty'
 import * as draft from './draft'
 import * as exportMod from './export'
+import * as supply from './supply'
 
-const DOMAINS = {
+// 模块领域接口：必填校验与动作规则；登记时可挂初始化钩子（如封袋明细）。
+export interface DomainModule {
+  validate(values: Record<string, string>): string[]
+  actionTarget(action: string): string | undefined
+  initializeEntry?(entry: EntryRow, values: Record<string, string>): EntryRow
+}
+
+const DOMAINS: Record<string, DomainModule> = {
   warehouse,
   sandbag,
   pump,
@@ -40,10 +49,11 @@ const DOMAINS = {
   duty,
   draft,
   exportMod,
+  supply,
 }
 
-export function domainFor(key: string) {
-  const domain = DOMAINS[key as keyof typeof DOMAINS]
+export function domainFor(key: string): DomainModule {
+  const domain = DOMAINS[key]
   if (!domain) throw new Error(`没有登记名为 ${key} 的本地领域模块`)
   return domain
 }
